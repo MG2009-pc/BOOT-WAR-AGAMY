@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>حرب المراكب - لاعب ضد كمبيوتر</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #1e3d59;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #fcd116;
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(5, 60px);
+      grid-template-rows: repeat(5, 60px);
+      gap: 5px;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    .cell {
+      background: #4682b4;
+      border: 2px solid #fff;
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 60px;
+      text-align: center;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    .cell.ship {
+      background: #2ecc71;
+    }
+
+    .cell.hit {
+      background: #e74c3c;
+    }
+
+    .cell.miss {
+      background: #3498db;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #fcd116;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffe94d;
+    }
+  </style>
+</head>
+<body>
+<center><h1 style="color: rgb(97, 175, 248);">MOHAMED AGAMY</h1></center>
+  <h1>🚢 حرب المراكب - لاعب ضد كمبيوتر</h1>
+  <p>اختر مكان سفينتك أولاً بالضغط على أحد المربعات</p>
+  <div id="grid"></div>
+  <div id="message"></div>
+  <button onclick="startGame()">إعادة اللعب</button>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const message = document.getElementById('message');
+
+    let playerShip = null;
+    let gameStarted = false;
+    let computerTried = [];
+
+    function startGame() {
+      grid.innerHTML = '';
+      message.textContent = 'اختر مكان سفينتك بالضغط على أحد المربعات';
+      playerShip = null;
+      gameStarted = false;
+      computerTried = [];
+
+      for (let i = 0; i < 25; i++) {
+        const cell = document.createElement('div');
+        cell.classList.add('cell');
+        cell.dataset.index = i;
+
+        cell.addEventListener('click', function () {
+          if (!gameStarted) {
+            // تعيين مكان السفينة
+            if (playerShip !== null) return;
+            playerShip = parseInt(cell.dataset.index);
+            cell.classList.add('ship');
+            message.textContent = '🚀 بدأت المعركة! الكمبيوتر يهاجم...';
+            gameStarted = true;
+            setTimeout(computerTurn, 1000);
+          }
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function computerTurn() {
+      if (!gameStarted) return;
+
+      let guess;
+
+      // الكمبيوتر يختار رقم عشوائي لم يجربه من قبل
+      do {
+        guess = Math.floor(Math.random() * 25);
+      } while (computerTried.includes(guess));
+
+      computerTried.push(guess);
+
+      const targetCell = grid.querySelector(`[data-index='${guess}']`);
+
+      if (guess === playerShip) {
+        targetCell.classList.add('hit');
+        targetCell.textContent = '💥';
+        message.textContent = '😔 الكمبيوتر أصاب سفينتك! خسرت!';
+        gameStarted = false;
+      } else {
+        targetCell.classList.add('miss');
+        targetCell.textContent = '🌊';
+        message.textContent = '💨 الكمبيوتر أخطأ... يحاول مجددًا...';
+
+        if (computerTried.length < 25) {
+          setTimeout(computerTurn, 1000);
+        } else {
+          message.textContent = '🎉 الكمبيوتر فشل! أنت فزت!';
+          gameStarted = false;
+        }
+      }
+    }
+
+    startGame();
+  </script>
+    <center><a href="Untitled-2.html"><botton><h2 style="color: #fcd116;">اضغط هنا للعب ضد الكمبيوتر</h2></a></botton></center>
+</body>
+</html>
+

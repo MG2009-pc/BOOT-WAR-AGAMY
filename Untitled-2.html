@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لعبة حرب المراكب</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #1e3d59;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #fcd116;
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(5, 60px);
+      grid-template-rows: repeat(5, 60px);
+      gap: 5px;
+      justify-content: center;
+      margin: 30px auto;
+    }
+
+    .cell {
+      background: #4682b4;
+      border: 2px solid #fff;
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 60px;
+      text-align: center;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    .cell.hit {
+      background: #e74c3c;
+    }
+
+    .cell.miss {
+      background: #3498db;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #fcd116;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffe94d;
+    }
+  </style>
+</head>
+<body>
+<center><h1 style="color: rgb(97, 175, 248);">MOHAMED AGAMY</h1></center>
+  <h1>🚢 حرب المراكب</h1>
+  <div id="grid"></div>
+  <div id="message"></div>
+  <button onclick="startGame()">إعادة اللعب</button>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const message = document.getElementById('message');
+    let shipPosition;
+    let gameOver = false;
+
+    function startGame() {
+      grid.innerHTML = '';
+      message.textContent = '';
+      gameOver = false;
+
+      const totalCells = 25;
+      shipPosition = Math.floor(Math.random() * totalCells);
+
+      for (let i = 0; i < totalCells; i++) {
+        const cell = document.createElement('div');
+        cell.classList.add('cell');
+        cell.dataset.index = i;
+
+        cell.addEventListener('click', function () {
+          if (gameOver || cell.classList.contains('hit') || cell.classList.contains('miss')) return;
+
+          if (parseInt(cell.dataset.index) === shipPosition) {
+            cell.classList.add('hit');
+            cell.textContent = '💥';
+            message.textContent = '🎉 إصابة مباشرة! كسبت!';
+            gameOver = true;
+          } else {
+            cell.classList.add('miss');
+            cell.textContent = '🌊';
+          }
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    startGame(); // بدء اللعب تلقائيًا عند فتح الصفحة
+  </script>
+  <center><a href="Untitled-1.html"><botton><h2 style="color: #fcd116;">اضغط هنا لترتيب سفينتك</h2></a></botton></center>
+</body>
+</html>
